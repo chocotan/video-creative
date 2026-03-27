@@ -1,0 +1,65 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "video-creative-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "vars": {
+    "APP_NAME": "video-creative",
+    "APP_ENV": "development"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "video-creative-db",
+      "database_id": "local-bootstrap-placeholder",
+      "migrations_dir": "../../migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ASSETS",
+      "bucket_name": "video-creative-assets"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "GENERATE_QUEUE",
+        "queue": "video-creative-generate"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "video-creative-generate",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5
+      }
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PROJECT_SESSIONS",
+        "class_name": "ProjectSessionDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ProjectSessionDO"]
+    }
+  ],
+  "workflows": [
+    {
+      "binding": "FILM_WORKFLOW",
+      "name": "video-creative-film-workflow",
+      "class_name": "FilmWorkflow"
+    }
+  ]
+}

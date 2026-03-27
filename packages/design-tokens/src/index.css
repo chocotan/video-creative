@@ -1,0 +1,61 @@
+:root {
+  --vc-font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --vc-font-body: 'Inter', system-ui, sans-serif;
+  --vc-color-surface: #0c0e11;
+  --vc-color-surface-low: #111417;
+  --vc-color-surface-container: #171a1d;
+  --vc-color-surface-high: #1d2024;
+  --vc-color-surface-highest: #23262a;
+  --vc-color-surface-bright: #292c31;
+  --vc-color-surface-lowest: #000000;
+  --vc-color-text: #f9f9fd;
+  --vc-color-text-muted: #aaabaf;
+  --vc-color-outline: rgba(116, 117, 121, 0.2);
+  --vc-color-outline-ghost: rgba(70, 72, 75, 0.15);
+  --vc-color-primary: #8ff5ff;
+  --vc-color-primary-strong: #00eefc;
+  --vc-color-secondary: #ff51fa;
+  --vc-color-tertiary: #65afff;
+  --vc-gradient-primary: linear-gradient(135deg, #8ff5ff 0%, #00eefc 100%);
+  --vc-radius-sm: 0.75rem;
+  --vc-radius-lg: 1.5rem;
+  --vc-spacing-base: 0.9rem;
+  --vc-shadow-ambient: 0 40px 40px rgba(143, 245, 255, 0.06);
+  --vc-shadow-glow: 0 10px 30px rgba(143, 245, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--vc-color-surface);
+  color: var(--vc-color-text);
+  font-family: var(--vc-font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

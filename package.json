@@ -1,0 +1,31 @@
+{
+  "name": "video-creative",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "check": "turbo check",
+    "lint": "turbo lint",
+    "dev:local-api": "PORT=8792 npm run dev -w apps/local-api",
+    "check:local-api": "npm run check -w apps/local-api",
+    "dev:web-local": "npm run dev -w apps/web -- --host 127.0.0.1 --port 4184",
+    "dev:stack:hint": "printf '请在两个终端中启动：\n1) npm run dev:local-api\n2) npm run dev:web-local\n'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@10.9.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.8",
+    "turbo": "^2.8.20",
+    "typescript": "^5.9.3"
+  }
+}

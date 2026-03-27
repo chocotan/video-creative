@@ -1,0 +1,25 @@
+schema: spec-driven
+
+context: |
+  Project: video-creative
+  Product: Web AI Studio for image/video generation and short film creation
+  Frontend source of truth: proto/stitch/*/code.html and screen.png
+  Design system reference: proto/stitch/aetheric_graphite/DESIGN.md
+  Backend platform: Cloudflare Pages, Workers, D1, R2, Queues, Workflows, Durable Objects
+  AI providers: Volcengine / ByteDance image, video, ASR, TTS models
+
+rules:
+  proposal:
+    - Define explicit scope boundary and non-goals
+    - State affected pages, backend modules, and storage impact
+    - Mention prototype pages involved when UI is affected
+  specs:
+    - Use Requirement and Scenario format
+    - Keep requirements testable and implementation-agnostic
+    - Separate product behavior from technical design
+  design:
+    - Required when a change affects 2 or more subsystems
+    - Must describe data flow, async workflow, and failure handling
+  tasks:
+    - Use checkbox lists grouped by frontend, backend, data, and verification
+    - Include prototype comparison and validation steps for UI work

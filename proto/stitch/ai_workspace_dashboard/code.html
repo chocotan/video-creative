@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Studio Dashboard - Neon Observatory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "secondary": "#ff51fa",
+                        "error-dim": "#d7383b",
+                        "on-primary-container": "#005359",
+                        "on-surface-variant": "#aaabaf",
+                        "primary-fixed": "#00eefc",
+                        "background": "#0c0e11",
+                        "primary-dim": "#00deec",
+                        "on-tertiary": "#002e52",
+                        "surface-container-low": "#111417",
+                        "secondary-fixed": "#ffbdf3",
+                        "on-tertiary-container": "#00213e",
+                        "on-primary-fixed": "#003f43",
+                        "on-secondary": "#400040",
+                        "tertiary": "#65afff",
+                        "surface-container-highest": "#23262a",
+                        "surface-container": "#171a1d",
+                        "outline-variant": "#46484b",
+                        "primary-fixed-dim": "#00deec",
+                        "surface-container-high": "#1d2024",
+                        "inverse-on-surface": "#535559",
+                        "primary-container": "#00eefc",
+                        "on-tertiary-fixed": "#001930",
+                        "on-background": "#f9f9fd",
+                        "primary": "#8ff5ff",
+                        "secondary-fixed-dim": "#ffa6f3",
+                        "on-surface": "#f9f9fd",
+                        "surface-tint": "#8ff5ff",
+                        "on-secondary-fixed-variant": "#920091",
+                        "tertiary-dim": "#4aa2f9",
+                        "on-secondary-container": "#fff5f9",
+                        "inverse-surface": "#f9f9fd",
+                        "tertiary-fixed-dim": "#51a7fe",
+                        "secondary-container": "#a900a9",
+                        "surface-variant": "#23262a",
+                        "tertiary-container": "#4aa2f9",
+                        "surface-dim": "#0c0e11",
+                        "surface-bright": "#292c31",
+                        "secondary-dim": "#ff51fa",
+                        "tertiary-fixed": "#72b5ff",
+                        "on-primary": "#005d63",
+                        "on-primary-fixed-variant": "#005e64",
+                        "outline": "#747579",
+                        "inverse-primary": "#006a71",
+                        "on-error": "#490006",
+                        "on-error-container": "#ffa8a3",
+                        "surface-container-lowest": "#000000",
+                        "error": "#ff716c",
+                        "on-tertiary-fixed-variant": "#003b68",
+                        "error-container": "#9f0519",
+                        "on-secondary-fixed": "#620061",
+                        "surface": "#0c0e11"
+                    },
+                    fontFamily: {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(35, 38, 42, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0e11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23262a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body h-screen flex overflow-hidden">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="hidden md:flex flex-col h-full py-8 px-4 bg-surface-container-low border-r border-outline-variant/10 w-64 shrink-0">
+<div class="mb-10 px-2">
+<h1 class="font-headline font-bold text-primary text-xl tracking-tight">AI Studio</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-[0.2em] mt-1">Architect Mode</p>
+</div>
+<button class="mb-8 w-full py-3 px-4 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>New Project</span>
+</button>
+<nav class="flex-1 space-y-2">
+<!-- Active: Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-highest text-primary border-r-4 border-primary transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface/50 hover:text-on-surface hover:bg-surface-container-highest/50 transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface/50 hover:text-on-surface hover:bg-surface-container-highest/50 transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">perm_media</span>
+<span class="font-medium">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface/50 hover:text-on-surface hover:bg-surface-container-highest/50 transition-all hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface/50 hover:text-on-surface hover:bg-surface-container-highest/50 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface/50 hover:text-on-surface hover:bg-surface-container-highest/50 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 h-full relative">
+<!-- TopNavBar (Execution from JSON) -->
+<header class="flex justify-between items-center w-full px-6 h-16 bg-surface-container shadow-[0_40px_40px_rgba(143,245,255,0.06)] z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline text-xl font-bold text-on-background uppercase tracking-widest">Neon Observatory</span>
+<div class="h-4 w-[1px] bg-outline-variant/30 hidden md:block"></div>
+<div class="hidden md:flex items-center gap-2 text-primary font-headline tracking-tight border-b-2 border-primary py-1">
+<span class="text-sm font-medium">Neural_Genesis_v4.mp4</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-full border border-outline-variant/20 hover:bg-surface-container-highest transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg">share</span>
+<span>Share</span>
+</button>
+<div class="flex items-center gap-3 text-on-background/60">
+<button class="material-symbols-outlined hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors">account_circle</button>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Central Preview Canvas -->
+<section class="flex-1 p-6 flex flex-col min-w-0 bg-surface">
+<div class="flex-1 relative group rounded-2xl overflow-hidden bg-surface-container-lowest ring-1 ring-outline-variant/10 shadow-2xl">
+<img class="w-full h-full object-cover opacity-80" data-alt="Abstract neural network visual with neon blue and magenta pulses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuzHU0psZ_FJVzD76_Q22bRX8g9fg8Axmgz0s3c2Ew4oPPkQxgKV7qpVaCEwm87SuD0-gPvaMBm3G4P2vd2XBuNkB_YMlAnRoRdtqfL4f_gmqTOtFRRUvlHa85ELzWEohuXvFu-BrU6RYhhYZQypoM6GYXEoK0hNtjj0G3t39GoYEG_EzSBYkK_jrZb7S0ItnnZvi8xs1_ehpANk6IYBaO5D-PQ3wTQOOsVfPLkskFvhxkzViasGnLcmGxtPZgW9zaC9YYCBKxHII"/>
+<!-- Canvas Controls (Overlay) -->
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 p-2 bg-surface-container-highest/80 backdrop-blur-xl rounded-2xl border border-outline-variant/10">
+<button class="p-3 rounded-xl hover:bg-primary/20 text-on-surface transition-all">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+<button class="p-3 rounded-xl hover:bg-primary/20 text-on-surface transition-all">
+<span class="material-symbols-outlined">pause</span>
+</button>
+<div class="w-48 h-1 bg-outline-variant/30 rounded-full mx-2 relative">
+<div class="absolute inset-y-0 left-0 w-1/3 bg-primary rounded-full"></div>
+</div>
+<button class="p-3 rounded-xl hover:bg-primary/20 text-on-surface transition-all">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+<div class="absolute top-6 right-6 flex flex-col gap-2">
+<button class="p-3 rounded-xl bg-surface-container-highest/80 backdrop-blur-md border border-outline-variant/10 text-primary hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">aspect_ratio</span>
+</button>
+<button class="p-3 rounded-xl bg-surface-container-highest/80 backdrop-blur-md border border-outline-variant/10 text-on-surface hover:text-primary transition-all">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+</div>
+<!-- Bottom Controls: Voice & Synthesis -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Voice Synthesis Card -->
+<div class="md:col-span-2 bg-surface-container-low rounded-2xl p-5 border border-outline-variant/5">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-sm font-headline font-bold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">graphic_eq</span>
+                                Voice Synthesis
+                            </h3>
+<div class="flex items-center gap-4">
+<span class="text-[10px] text-on-surface-variant">Active Voice: ASTRA-01</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface">settings</button>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex-1 flex items-end gap-1 h-12">
+<div class="w-1 bg-secondary/40 rounded-full h-4"></div>
+<div class="w-1 bg-secondary/60 rounded-full h-8"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-12"></div>
+<div class="w-1 bg-secondary rounded-full h-6"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-10"></div>
+<div class="w-1 bg-secondary/60 rounded-full h-7"></div>
+<div class="w-1 bg-secondary/40 rounded-full h-4"></div>
+<div class="w-1 bg-secondary/40 rounded-full h-6"></div>
+<div class="w-1 bg-secondary/60 rounded-full h-9"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-11"></div>
+<div class="w-1 bg-secondary rounded-full h-5"></div>
+<div class="w-1 bg-secondary/80 rounded-full h-10"></div>
+<div class="w-1 bg-secondary/60 rounded-full h-6"></div>
+<div class="w-1 bg-secondary/40 rounded-full h-3"></div>
+</div>
+<button class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-5 py-2.5 rounded-xl font-bold text-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">mic</span>
+                                Listen
+                            </button>
+</div>
+</div>
+<!-- Quick Assets -->
+<div class="bg-surface-container-low rounded-2xl p-5 border border-outline-variant/5">
+<h3 class="text-sm font-headline font-bold text-on-surface uppercase tracking-wider mb-4">Recent Tokens</h3>
+<div class="flex gap-2">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary">image</span>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-secondary">movie</span>
+</div>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary">music_note</span>
+</div>
+<button class="w-12 h-12 rounded-lg border border-dashed border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-primary transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant Panel (Right) -->
+<aside class="w-96 glass-panel border-l border-outline-variant/10 flex flex-col shrink-0">
+<div class="p-6 border-b border-outline-variant/10">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-headline font-bold text-lg text-primary">Neural Assistant</h2>
+<span class="px-2 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase">Real-time</span>
+</div>
+<p class="text-xs text-on-surface-variant">Ready for text-to-image or video edit commands.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Message From AI -->
+<div class="flex flex-col gap-2 max-w-[85%]">
+<div class="bg-surface-container-highest p-4 rounded-2xl rounded-tl-none border border-outline-variant/10">
+<p class="text-sm leading-relaxed">I've analyzed your current scene. Should I apply the <span class="text-secondary font-medium">'Neon Pulse'</span> style to the background layers, or would you like to generate a new foreground subject?</p>
+</div>
+<span class="text-[10px] text-on-surface-variant">2:41 PM</span>
+</div>
+<!-- Prompt Suggestion Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-[11px] font-medium border border-outline-variant/20 hover:border-primary transition-colors">Apply Neon Pulse</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-[11px] font-medium border border-outline-variant/20 hover:border-primary transition-colors">Add Cyber-city skyline</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-[11px] font-medium border border-outline-variant/20 hover:border-primary transition-colors">Increase lighting contrast</button>
+</div>
+<!-- Action Result (Mini) -->
+<div class="bg-surface-container p-3 rounded-xl border border-outline-variant/10 flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Abstract colorful gradient texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNUhKUd-3jS0KowsOCCH3k9ymhlM3ifISbUMWZ4GILOZVkQinzthfgG3GZzC0YbQcqOkRqYXxtUZpAffyLdZe5d7EBMhJi93viQpsRWySFaoYZ477-k6SUeh8RU-QdP6BhHbALf7fuCeHzmbNYk-PtEj2dhlKWoYck1rKrMSI04d196VFCDU7By_ogPIoHLeu_sfcEc7uNRWfnfUweCMcKxmCnf7DSGG7k2bAiIu94ydFPGG_vfS9eNsX6RToOL-GpKCOtmCagNbQ"/>
+</div>
+<div class="min-w-0">
+<p class="text-xs font-bold truncate">Variant_Generated_04</p>
+<p class="text-[10px] text-on-surface-variant">4K Resolution • Cinema Style</p>
+</div>
+<button class="ml-auto material-symbols-outlined text-on-surface-variant hover:text-primary">download</button>
+</div>
+</div>
+<!-- AI Input Cluster -->
+<div class="p-6 bg-surface-container-highest/50">
+<div class="relative flex flex-col gap-3">
+<div class="flex items-center gap-2 mb-1 px-1">
+<button class="flex items-center gap-1 text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">image</span> IMAGE
+                            </button>
+<button class="flex items-center gap-1 text-[10px] font-bold text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-sm">videocam</span> VIDEO
+                            </button>
+<button class="flex items-center gap-1 text-[10px] font-bold text-on-surface-variant hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined text-sm">brush</span> EDIT
+                            </button>
+</div>
+<div class="relative">
+<textarea class="w-full bg-surface-container-highest border-none rounded-2xl p-4 pr-14 text-sm focus:ring-2 focus:ring-primary/30 placeholder:text-on-surface-variant/40 resize-none min-h-[100px]" placeholder="Describe your vision... 'A futuristic bioluminescent forest at night...'"></textarea>
+<button class="absolute bottom-4 right-4 w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed flex items-center justify-center shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</main>
+</div>
+<!-- Mobile Navigation (Execution from JSON Logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container flex items-center justify-around px-4 z-[100] border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface/50">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-[10px] font-medium">Projects</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface/50">
+<span class="material-symbols-outlined">perm_media</span>
+<span class="text-[10px] font-medium">Assets</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface/50">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</button>
+</nav>
+</body></html>

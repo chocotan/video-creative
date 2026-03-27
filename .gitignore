@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.turbo/
+.wrangler/
+.dev.vars
+apps/api/.dev.vars
+apps/web/.env.local
+apps/api/.wrangler/
+*.tsbuildinfo
+
+# Local data (SQLite database, rendered videos)
+apps/local-api/.data/
+test-results/
+tmp/
+.learnings/
+auth-state.json
+
+# Verification scripts
+verify-*.mjs
+verify-*.cjs

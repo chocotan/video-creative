@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Neon Observatory | Asset Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(35, 38, 42, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .tonal-shift {
+            background-color: #0c0e11;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0e11;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #23262a;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#ffbdf3",
+              "primary-fixed-dim": "#00deec",
+              "on-secondary-fixed": "#620061",
+              "surface-container-highest": "#23262a",
+              "surface-container": "#171a1d",
+              "secondary": "#ff51fa",
+              "tertiary-container": "#4aa2f9",
+              "surface-variant": "#23262a",
+              "surface-tint": "#8ff5ff",
+              "error-dim": "#d7383b",
+              "primary-container": "#00eefc",
+              "secondary-container": "#a900a9",
+              "on-secondary-container": "#fff5f9",
+              "secondary-fixed-dim": "#ffa6f3",
+              "on-tertiary-container": "#00213e",
+              "tertiary": "#65afff",
+              "surface-container-high": "#1d2024",
+              "inverse-on-surface": "#535559",
+              "secondary-dim": "#ff51fa",
+              "on-tertiary": "#002e52",
+              "on-surface": "#f9f9fd",
+              "on-tertiary-fixed": "#001930",
+              "on-tertiary-fixed-variant": "#003b68",
+              "tertiary-dim": "#4aa2f9",
+              "on-primary-fixed": "#003f43",
+              "inverse-surface": "#f9f9fd",
+              "surface": "#0c0e11",
+              "background": "#0c0e11",
+              "surface-container-low": "#111417",
+              "on-error-container": "#ffa8a3",
+              "primary-fixed": "#00eefc",
+              "tertiary-fixed": "#72b5ff",
+              "on-error": "#490006",
+              "error-container": "#9f0519",
+              "surface-bright": "#292c31",
+              "outline-variant": "#46484b",
+              "inverse-primary": "#006a71",
+              "on-background": "#f9f9fd",
+              "on-secondary-fixed-variant": "#920091",
+              "surface-container-lowest": "#000000",
+              "on-primary-fixed-variant": "#005e64",
+              "on-primary-container": "#005359",
+              "tertiary-fixed-dim": "#51a7fe",
+              "on-surface-variant": "#aaabaf",
+              "primary": "#8ff5ff",
+              "outline": "#747579",
+              "surface-dim": "#0c0e11",
+              "on-primary": "#005d63",
+              "error": "#ff716c",
+              "primary-dim": "#00deec",
+              "on-secondary": "#400040"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-hidden">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-screen w-64 flex flex-col border-r-0 bg-[#111417] dark:bg-slate-900 shadow-[40px_0_40px_-20px_rgba(143,245,255,0.06)] z-40 font-['Space_Grotesk'] tracking-tight">
+<div class="p-6">
+<div class="text-xl font-bold text-[#f9f9fd] tracking-widest uppercase mb-1">Neon Observatory</div>
+<div class="text-xs text-on-surface-variant opacity-70">AI Asset Studio</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary-container text-on-primary-container rounded-xl font-bold active:scale-95 transition-all duration-300 cursor-pointer">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>New Project</span>
+</button>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<div class="text-[10px] uppercase tracking-[0.2em] text-outline px-4 py-2 opacity-50">Library</div>
+<a class="flex items-center gap-3 px-4 py-3 text-[#8ff5ff] font-bold border-r-2 border-[#8ff5ff] bg-slate-800/50 transition-all duration-300 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span>Images</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-[#23262a] transition-all duration-300 cursor-pointer group" href="#">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+<span>Videos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-[#23262a] transition-all duration-300 cursor-pointer group" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack">audiotrack</span>
+<span>Audio</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-[#23262a] transition-all duration-300 cursor-pointer group" href="#">
+<span class="material-symbols-outlined" data-icon="Model_Training">model_training</span>
+<span>Models</span>
+</a>
+<div class="text-[10px] uppercase tracking-[0.2em] text-outline px-4 py-6 opacity-50">Smart Folders</div>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="folder">folder</span>
+<span class="text-sm">Synthetic Dawn</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="folder">folder</span>
+<span class="text-sm">Neural Archive</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-200 hover:bg-[#23262a] rounded-lg transition-all duration-300 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-200 hover:bg-[#23262a] rounded-lg transition-all duration-300 cursor-pointer" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm">Support</span>
+</a>
+<div class="mt-4 flex items-center gap-3 px-4 py-2 bg-surface-container-highest/30 rounded-xl">
+<div class="h-8 w-8 rounded-full bg-secondary overflow-hidden">
+<img class="h-full w-full object-cover" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2lfizNf_YjxiOWqjcaLbmhXCJqqAU23JW8bF_EWvIJQ__vhm11ihJGs7bovNgmJWPuMZjT56aAH36lBwY-3IKBARtero9CcLl0SF8qortGKl-GtHwOaLCzFDvH9c0de32ow0GiUKZ-vZju7MjhxQV3FXEC-mnssOOWenouIE8CkmYJQ0Ykv28g5LMPbgGaQI5rie4aNhvLACzaC_7rRxXPgdJRdD4Xt0PoOGBIiTKDqLvd3m2-3bcGBTbG-HMlsC3-_7g-tphwFI"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold">Aether_Nexus</span>
+<span class="text-[10px] opacity-50">Pro Plan</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-[#0c0e11]/80 backdrop-blur-xl z-30 flex items-center justify-between px-8 font-['Inter'] text-sm">
+<div class="flex items-center gap-6 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-[#8ff5ff]/30 transition-all outline-none" placeholder="Search assets, models, or tags..." type="text"/>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-high rounded-lg p-1">
+<button class="p-1.5 rounded bg-surface-container-highest text-[#8ff5ff] shadow-sm">
+<span class="material-symbols-outlined text-lg" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-1.5 rounded text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="format_list_bulleted">format_list_bulleted</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-lg text-primary border border-primary/20 hover:bg-primary/10 transition-colors font-medium">Generate</button>
+<button class="px-5 py-2 rounded-lg bg-primary-container text-on-primary-container font-bold hover:brightness-110 active:scale-95 transition-all">Upload</button>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/20 mx-2"></div>
+<button class="relative p-2 text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full border-2 border-[#0c0e11]"></span>
+</button>
+<button class="p-2 text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 h-[calc(100vh-64px)] overflow-y-auto">
+<div class="mb-8">
+<h1 class="font-headline text-3xl font-bold tracking-tight mb-2">Media Library</h1>
+<div class="flex items-center gap-4 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 1,240 Assets</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 42 Generative Projects</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 12.4GB Syncing</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pb-24">
+<!-- Asset Card 1: Image -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Abstract cyan and magenta flow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWzMAdUleealM9YyM9pGId8DBi000i7OCdNddxgDhes3PfxqgAV0bPEb9CAf0Wod5Rswr3y38Xs-9wsxssQWh7ijoumvO9ODlWWFFSG0IQvu47Sd0NBG0dlINx0HnTFy0576yXoV0Ui6tYXYdi_9UzlbaF5y4ccVYe4haoVS7GE_XUtGUFWQIKcQmB8q1Dbjl4r6TbX9iQRm1jwkL8optYlIPTJ-vRXVmI49SVnibc3Q94eK6XbM9YEGY465sDiUUxjSOKvxyaDE4"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                        AI Generated
+                    </div>
+<!-- Hover Actions -->
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Bioluminescent_Forest_01</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>4K • PNG</span>
+<span class="opacity-50">2.4 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 2: Video -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Deep space nebula visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf8TafYO63c3HkWUGIewbga117-Le8xXgDlf8LQTdJzgjllBdpQRyfGUWK3GpovCAEpFINLNWmBD0pjoOC9Hp4I7XT89qVa9BYyNAExaAQ0JA38CYFE-2C7hajPgwCQv1glp_854Erv2k-sRYykDPEc6HfzrwW5FOCfos7kMiNWJTaqPm6d7X0EpIcFivDiXKGi7nPIHfZNLQZKaczVxN-NCyzv3dfNaQpaAjyzfeRzPZqwsAQiGHfIisGDMhjvbvoryGPLEi-JFg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-3 left-3 bg-black/40 backdrop-blur-md px-2 py-1 rounded-lg text-[10px] font-bold text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_circle</span>
+                        00:15
+                    </div>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">
+                        AI Render
+                    </div>
+<!-- Hover Actions -->
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Synthetic_Dawn_Teaser</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>ProRes 422 • MOV</span>
+<span class="opacity-50">142 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 3 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Abstract fluid metallic texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGnvgU0Lo-w0o2k8wKeTks0orCjB87qoCw3ctGGc4QVydx8puP5A6QEEBNNPfFyeOGLvrYo8L7o2mRBrU2dPmEmTOL1C9HC5jRKBnSvjOqFgRYL9wwvJDU_fHuMTteRJ-qsNBqzSf6qo8augVIpA9yGUrB4Z592O6zdzFSpt3MYiHHnXCLGL4OOgGn-78cZo-hoptg2enQUqgh_I7bAHPcfrN-319C139ERY0jjz9WU5vEJyGk-NC06mn7JW6aFmjNm0xDzri0spE"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">AI Generated</div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-white">more_horiz</span>
+</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Chrome_Fluid_Nexus</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>8K • EXR</span>
+<span class="opacity-50">45.8 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 4 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk city alley neon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_PBIWbbMmeqskYsaJcDSrnLvxInNtH4iVyxXCmYmGiVD4xQWM7am7wvGUUH9Uleepjg1NGR9dKag9QWVtQV5nJvC0bUG1eySHU8_5f1MlFB7_sYrKKYSblm57VxsV2YidyYpqQVt7XurOnpPg3JqUpoZrCuj1kC3_MBb6EEzjXK47BlDEqtyMjdIQ5o9SRxjmGfvshcb37rzi1d-TPY8kr8d0IZAICFvi2TkWWuFwrMgxJvSxhcX2Zac_YN1_ksBEVL6o1jOLjWE"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">AI Generated</div>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+<span class="material-symbols-outlined text-white">more_horiz</span>
+</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Neon_District_Concept</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>4K • MP4</span>
+<span class="opacity-50">8.1 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 5 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Vibrant orange and purple gradient" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNDAB40cRGsXGSnOQm7uPcZZgkOxnIqtbfIjDczwXQ_HhBcWHIb-9Sz811hs2XDnKsz3Nm-rNSkjwpxaFdfFoAT8p5AvA55MC4SHvnmN3rSRw034BBSdWPSRpX3kIYFxeIoy-ED7m5HNiFMUFvG69ZlBmn9SBWqAq8tH3n4nM1LTwy9WB1jug8_w564k9KgvBAk8l5Mhh1WTwUpTf_Fj80ppD88kpyzYbmkVVYH-TC-vKRRj2VU2b9tpXJGG5le683e3S8w7G6o7E"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">AI Generated</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Atmospheric_Glow_04</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>4K • JPG</span>
+<span class="opacity-50">1.2 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 6 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Satellite view of digital earth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9kGW0cCP67nzW4i_ZA-398cwha3m6YKCPNqbgSM5km1U4dgEOGyqN1FJE1FHvs9PbaaGzRA9ccvnuAm-1-7MHSM5EmEkZpdcSNhfhqQiNgOTYY8kwQQL3wV5Do1mFwExWFmw9IKtDFKDlg79tfVfztdlwTqdflJl9N2MYL-1y0q-s0suGy0lvm172-ljvO4LwynGunXifjypL3n4zu0pGJhK2E5sG89mjcr3UX_wqu_i_e9bIoAnMH49Z3xumAtgAmN901CfKJiU"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">AI Generated</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Global_Data_Mesh</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>Video • MOV</span>
+<span class="opacity-50">89 MB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 7 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Colorful geometric patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAekIDZmsNnTjdnsRzBJh7tbeouW0w7Vp-JMS4sPg-Qof8O0v39INYpp2KtexvHY7T9vD1sQCmPQqdFTvfnfz4IL2fcl1KKm2at1ZMXYp-sukQASnylcZtBpt__VrMfNOsgGne2LoYmavLTczSMMtZ1ui_qh-qd9D1PhBEodLZaLIzs9VU2E6UYMaeOvj3BgA-Tl3APG2HJvdiZ4fQJ63LO8MilftDNHSeEXT07hr8hh0CED9PEieYC2NsH8ORwmGhcI8wsHJHLaj4"/>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Abstract_Geometry_Alpha</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>8K • SVG</span>
+<span class="opacity-50">340 KB</span>
+</div>
+</div>
+</div>
+<!-- Asset Card 8 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden hover:bg-surface-container-high transition-all duration-500 cursor-pointer">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Scientific node connection visual" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDoD9oMe0t69z6MGFrAQsYAllg-wTbK7OymkpRpB4Y9SZOmLKbo9EeVZh8DNlWlCN1qg5aR2oBKuK353TZp87Nph9KyFF3VX5ROZ8wkelMI1gftUYnAwasxmE1nXiOPGZowcr_c4ioORDJvwhIWXYafTKjjsnMh2zteOR-mXym1_x6h-puPt35vmha07P8U9Av5DfPpyDKbVMgoi-okEPPFw25lEmv2qJYMtkSsiGXTICiOl-mmxE_8B0aZE6CFZllV0laMdHXHfQ"/>
+<div class="absolute top-3 left-3 bg-primary/20 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-primary tracking-wider uppercase">AI Generated</div>
+</div>
+<div class="p-4">
+<div class="font-headline font-bold text-sm mb-1 truncate">Neural_Pathways_02</div>
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant font-medium">
+<span>4K • MP4</span>
+<span class="opacity-50">24 MB</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Status Bar / Recent Tasks Overlay -->
+<footer class="fixed bottom-0 right-0 left-64 h-14 bg-surface-container-low/90 backdrop-blur-xl z-30 flex items-center justify-between px-8 border-t border-outline-variant/10 font-body">
+<div class="flex items-center gap-8">
+<div class="flex flex-col gap-1 w-48">
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-wider text-outline">
+<span>Storage Usage</span>
+<span class="text-on-surface">1.2TB / 5TB</span>
+</div>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[24%]"></div>
+</div>
+</div>
+<div class="h-6 w-[1px] bg-outline-variant/20"></div>
+<div class="flex items-center gap-3">
+<div class="relative flex items-center justify-center">
+<svg class="w-6 h-6 transform -rotate-90">
+<circle class="text-surface-container-highest" cx="12" cy="12" fill="transparent" r="10" stroke="currentColor" stroke-width="2"></circle>
+<circle class="text-secondary" cx="12" cy="12" fill="transparent" r="10" stroke="currentColor" stroke-dasharray="62.8" stroke-dashoffset="12.5" stroke-width="2"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-[10px] text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[11px] font-bold">Upscaling Scene 04</span>
+<span class="text-[9px] text-outline uppercase tracking-widest">Processing • 80%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest transition-colors text-[11px] font-bold group">
+<span class="material-symbols-outlined text-[14px] group-hover:rotate-180 transition-transform">sync</span>
+                Cloud Sync Active
+            </button>
+<button class="material-symbols-outlined text-outline hover:text-on-surface transition-colors cursor-pointer">keyboard_arrow_up</button>
+</div>
+</footer>
+</body></html>

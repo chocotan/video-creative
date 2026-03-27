@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#ffbdf3",
+              "primary-fixed-dim": "#00deec",
+              "on-secondary-fixed": "#620061",
+              "surface-container-highest": "#23262a",
+              "surface-container": "#171a1d",
+              "secondary": "#ff51fa",
+              "tertiary-container": "#4aa2f9",
+              "surface-variant": "#23262a",
+              "surface-tint": "#8ff5ff",
+              "error-dim": "#d7383b",
+              "primary-container": "#00eefc",
+              "secondary-container": "#a900a9",
+              "on-secondary-container": "#fff5f9",
+              "secondary-fixed-dim": "#ffa6f3",
+              "on-tertiary-container": "#00213e",
+              "tertiary": "#65afff",
+              "surface-container-high": "#1d2024",
+              "inverse-on-surface": "#535559",
+              "secondary-dim": "#ff51fa",
+              "on-tertiary": "#002e52",
+              "on-surface": "#f9f9fd",
+              "on-tertiary-fixed": "#001930",
+              "on-tertiary-fixed-variant": "#003b68",
+              "tertiary-dim": "#4aa2f9",
+              "on-primary-fixed": "#003f43",
+              "inverse-surface": "#f9f9fd",
+              "surface": "#0c0e11",
+              "background": "#0c0e11",
+              "surface-container-low": "#111417",
+              "on-error-container": "#ffa8a3",
+              "primary-fixed": "#00eefc",
+              "tertiary-fixed": "#72b5ff",
+              "on-error": "#490006",
+              "error-container": "#9f0519",
+              "surface-bright": "#292c31",
+              "outline-variant": "#46484b",
+              "inverse-primary": "#006a71",
+              "on-background": "#f9f9fd",
+              "on-secondary-fixed-variant": "#920091",
+              "surface-container-lowest": "#000000",
+              "on-primary-fixed-variant": "#005e64",
+              "on-primary-container": "#005359",
+              "tertiary-fixed-dim": "#51a7fe",
+              "on-surface-variant": "#aaabaf",
+              "primary": "#8ff5ff",
+              "outline": "#747579",
+              "surface-dim": "#0c0e11",
+              "on-primary": "#005d63",
+              "error": "#ff716c",
+              "primary-dim": "#00deec",
+              "on-secondary": "#400040"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(35, 38, 42, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-[#0c0e11] dark:bg-[#0c0e11] docked full-width top-0 z-50 shadow-[0_40px_40px_rgba(143,245,255,0.06)] flex justify-between items-center w-full px-6 h-16 fixed">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-[#f9f9fd] uppercase tracking-widest font-['Space_Grotesk']">Neon Observatory</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#f9f9fd]/60 font-['Space_Grotesk'] tracking-tight hover:bg-[#23262a] transition-colors duration-300 px-3 py-1 rounded-lg" href="#">Explore</a>
+<a class="text-[#f9f9fd]/60 font-['Space_Grotesk'] tracking-tight hover:bg-[#23262a] transition-colors duration-300 px-3 py-1 rounded-lg" href="#">Laboratory</a>
+<a class="text-[#8ff5ff] border-b-2 border-[#8ff5ff] font-['Space_Grotesk'] tracking-tight px-3 py-1" href="#">Settings</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#8ff5ff] hover:bg-[#23262a] p-2 rounded-full transition-colors active:scale-95">notifications</button>
+<button class="material-symbols-outlined text-[#8ff5ff] hover:bg-[#23262a] p-2 rounded-full transition-colors active:scale-95">account_circle</button>
+</div>
+</header>
+<div class="flex pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-8 px-4 bg-[#111417] dark:bg-[#111417] docked left-0 w-64 flat no shadows">
+<div class="mb-10 px-2">
+<h2 class="font-['Space_Grotesk'] font-bold text-[#8ff5ff] text-xl">AI Studio</h2>
+<p class="font-['Inter'] text-xs font-medium text-[#f9f9fd]/50">Architect Mode</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl font-['Inter'] text-sm font-medium text-[#f9f9fd]/50 hover:text-[#f9f9fd] hover:bg-[#23262a]/50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl font-['Inter'] text-sm font-medium text-[#f9f9fd]/50 hover:text-[#f9f9fd] hover:bg-[#23262a]/50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span>Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl font-['Inter'] text-sm font-medium text-[#f9f9fd]/50 hover:text-[#f9f9fd] hover:bg-[#23262a]/50 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">perm_media</span>
+<span>Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl font-['Inter'] text-sm font-medium bg-[#23262a] text-[#8ff5ff] border-r-4 border-[#8ff5ff] transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<button class="mt-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-3 px-4 rounded-xl mb-8 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Project</span>
+</button>
+<div class="pt-6 border-t border-outline-variant/10 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl font-['Inter'] text-sm font-medium text-[#f9f9fd]/50 hover:text-[#f9f9fd] hover:bg-[#23262a]/50 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-xl font-['Inter'] text-sm font-medium text-[#f9f9fd]/50 hover:text-[#f9f9fd] hover:bg-[#23262a]/50 transition-all" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto bg-surface p-6 md:p-10">
+<!-- Profile Header -->
+<section class="mb-12 flex flex-col md:flex-row items-center md:items-end gap-8 bg-surface-container-low p-8 rounded-[2rem] relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
+<div class="relative group">
+<div class="w-32 h-32 rounded-3xl overflow-hidden border-4 border-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="Cyberpunk architect portrait profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlQC6uU4CRxey7c-g3cj_R4egw_gtaWc14_nz5ZChpKiSaaxbApQgrsn8JeFKQMNLpBmPhB3S4KaG7NMx466fcXeVV5rLZdzy37zXwSoLqhllcTMPauqr8CAF95O9wvjnzPFU8F7FZC_BNCysJ40Kou4lIv0onupFII1K8qVxAkduvj9hJKciIaxwlyY5in_9YUzc2rN8WkAfw4CdUyB9aCZcGiaumFv6M3RhMoH9rWYMY152qtozMHGJgZDzKGspLGrUruk5Uyt8"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary text-on-primary p-1.5 rounded-lg shadow-lg">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-center gap-4 mb-2">
+<h1 class="text-4xl font-headline font-bold tracking-tight">Architect Alpha</h1>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-secondary-container text-on-secondary-container w-fit mx-auto md:mx-0">Verified</span>
+</div>
+<p class="text-on-surface-variant font-body">Lead Systems Designer • Joined October 2023</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 rounded-xl border border-outline-variant/30 text-on-surface font-medium hover:bg-surface-container-high transition-colors">Edit Profile</button>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Subscription & Credits -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-[1.5rem] p-8 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-on-surface-variant uppercase text-xs font-bold tracking-[0.2em] mb-2">Current Plan</h3>
+<h2 class="text-3xl font-headline font-bold text-primary">Cosmic Master</h2>
+</div>
+<span class="material-symbols-outlined text-primary text-4xl opacity-20">auto_awesome</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-end mb-3">
+<span class="text-on-surface font-medium">Monthly AI Credits</span>
+<span class="text-on-surface-variant text-sm"><span class="text-on-surface font-bold text-lg">450</span> / 1000 Credits</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[45%] rounded-full shadow-[0_0_15px_rgba(143,245,255,0.4)]"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-3 px-8 rounded-xl flex items-center gap-2 hover:shadow-[0_0_20px_rgba(143,245,255,0.3)] transition-all active:scale-95">
+<span class="material-symbols-outlined">bolt</span>
+                                Top Up
+                            </button>
+<button class="bg-surface-container-high text-on-surface font-bold py-3 px-8 rounded-xl border border-outline-variant/20 hover:bg-surface-bright transition-colors">
+                                Change Plan
+                            </button>
+</div>
+</div>
+</div>
+<!-- Referral Program -->
+<div class="bg-gradient-to-br from-secondary-container/20 to-surface-container-low rounded-[1.5rem] p-8 relative overflow-hidden flex flex-col justify-between group">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-secondary/10 rounded-full blur-3xl group-hover:bg-secondary/20 transition-colors"></div>
+<div>
+<div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">celebration</span>
+</div>
+<h3 class="text-xl font-headline font-bold mb-3">Referral Program</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Invite an architect to join the observatory and receive 50 bonus credits instantly.</p>
+</div>
+<button class="w-full py-3 bg-surface-container-highest text-secondary font-bold rounded-xl border border-secondary/20 hover:bg-secondary/10 transition-all text-sm tracking-wide">
+                        INVITE ARCHITECT
+                    </button>
+</div>
+<!-- Usage Analytics -->
+<div class="lg:col-span-3 bg-surface-container-low rounded-[1.5rem] p-8">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-xl font-headline font-bold">Usage Analytics</h3>
+<p class="text-on-surface-variant text-sm">Credit consumption over the last 30 days</p>
+</div>
+<div class="flex gap-2 bg-surface-container-highest p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded-md text-xs font-bold bg-surface-bright text-primary shadow-sm">30D</button>
+<button class="px-4 py-1.5 rounded-md text-xs font-bold text-on-surface-variant hover:text-on-surface">90D</button>
+</div>
+</div>
+<div class="h-64 flex items-end justify-between gap-2 relative">
+<!-- Simulated Chart Bars -->
+<div class="w-full h-full absolute flex flex-col justify-between pointer-events-none">
+<div class="border-b border-outline-variant/10 w-full h-0"></div>
+<div class="border-b border-outline-variant/10 w-full h-0"></div>
+<div class="border-b border-outline-variant/10 w-full h-0"></div>
+<div class="border-b border-outline-variant/10 w-full h-0"></div>
+</div>
+<div class="flex-1 h-[40%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-surface-bright text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity">12</div>
+</div>
+<div class="flex-1 h-[65%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[45%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[85%] bg-primary/40 rounded-t-md hover:bg-primary/60 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[30%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[20%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[55%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[95%] bg-gradient-to-t from-primary/20 to-primary rounded-t-md hover:brightness-110 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[70%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[40%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[35%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[60%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[80%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[15%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+<div class="flex-1 h-[45%] bg-surface-container-highest rounded-t-md hover:bg-primary/20 transition-all cursor-pointer relative group"></div>
+</div>
+</div>
+<!-- Settings Tabs -->
+<div class="lg:col-span-3 bg-surface-container-low rounded-[1.5rem] overflow-hidden">
+<div class="flex border-b border-outline-variant/10 overflow-x-auto scrollbar-hide">
+<button class="px-8 py-5 text-sm font-bold text-primary border-b-2 border-primary flex items-center gap-2 whitespace-nowrap bg-surface-container-high/40">
+<span class="material-symbols-outlined text-sm">settings</span>
+                            General
+                        </button>
+<button class="px-8 py-5 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">security</span>
+                            Security
+                        </button>
+<button class="px-8 py-5 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+                            Billing History
+                        </button>
+<button class="px-8 py-5 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors flex items-center gap-2 whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">key</span>
+                            API Keys
+                        </button>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Display Name</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/50 transition-all" type="text" value="Architect Alpha"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Email Address</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/50 transition-all" type="email" value="alpha@neon-observatory.ai"/>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Workspace URL</label>
+<div class="flex">
+<span class="inline-flex items-center px-4 bg-surface-container-highest text-on-surface-variant text-sm rounded-l-xl">neon.ai/</span>
+<input class="w-full bg-surface-container-high border-none rounded-r-xl px-4 py-3 text-on-surface focus:ring-2 focus:ring-primary/50 transition-all" type="text" value="architect-alpha"/>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-highest/50 rounded-xl border border-outline-variant/10">
+<div>
+<h4 class="text-sm font-bold">Public Profile</h4>
+<p class="text-xs text-on-surface-variant">Allow others to see your observatory</p>
+</div>
+<div class="w-12 h-6 bg-primary/20 rounded-full relative p-1 cursor-pointer">
+<div class="w-4 h-4 bg-primary rounded-full absolute right-1"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-10 flex justify-end">
+<button class="bg-primary text-on-primary font-bold py-2.5 px-8 rounded-xl hover:shadow-[0_0_20px_rgba(143,245,255,0.2)] transition-all">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer-like space -->
+<div class="h-20"></div>
+</main>
+</div>
+</body></html>

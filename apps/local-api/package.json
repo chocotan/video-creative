@@ -1,0 +1,10 @@
+{
+  "name": "local-api",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "check": "node --check server.mjs"
+  }
+}
